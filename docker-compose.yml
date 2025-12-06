@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  operations:
+    build: ./dis-server
+    image: calculator:latest-v4
+    container_name: cliente_descuentos
+    restart: always
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-jajb-net
+
+  client:
+    build: ./dis-client
+    image: client:latest-v4
+    container_name: servicio_descuentos
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - operations
+    networks:
+      - i2ex-jajb-net
+
+networks:
+  i2ex-jajb-net:
+    driver: bridge
